@@ -2,26 +2,147 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<title>Templet - software that makes enterprises work better</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Templet - coming soon</title>
-<meta name="description" content="Templet connects the design software your firm already uses, so your own AI agent can move work between apps with re-runnable recipes. Coming soon.">
-<style>
-  html, body { height: 100%; margin: 0; }
-  body { display: grid; place-items: center; padding: 2rem; box-sizing: border-box; font: 400 1.0625rem/1.6 system-ui, -apple-system, sans-serif; color: #1a1a1a; background: #f6f5f1; }
-  main { max-width: 34rem; }
-  .mark { font-weight: 600; letter-spacing: .02em; margin: 0 0 2rem; }
-  h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.2; font-weight: 600; margin: 0 0 1rem; }
-  p { margin: 0 0 1rem; color: #444; }
-  .soon { margin-top: 2rem; font-size: .9375rem; color: #777; }
-  a { color: inherit; }
-</style>
+<meta name="description" content="Templet builds software products that make enterprises work better, one industry at a time. The first is solar.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://templet.in/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Templet">
+<meta property="og:title" content="We build products that make enterprises work better.">
+<meta property="og:description" content="Templet builds software products that make enterprises work better, one industry at a time. The first is solar.">
+<meta property="og:url" content="https://templet.in/">
+<meta property="og:image" content="https://templet.in/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/app-icon.png">
+<link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+<noscript><style>#story,#stage{height:auto}#stage{position:static;color:var(--ink);padding:110px var(--gut) 0}#mark,#roof,#flood,#time,#toy,#wall,.read,.tabs,.clock{display:none}.say,.say+.say{position:static;visibility:visible;transform:none;width:auto;margin-bottom:64px}.say small{color:var(--ink2)}header{position:absolute}</style></noscript>
 </head>
 <body>
+<svg class="defs" aria-hidden="true"><defs>
+ <path id="q" d="M0 26.8L26.8 26.8A26.8 26.8 0 0 0 0 0Z"/>
+ <g id="logo"><path d="M4 30.8L30.8 30.8A26.8 26.8 0 0 0 4 4ZM33.2 30.8L60 30.8A26.8 26.8 0 0 0 33.2 4ZM4 60L30.8 60A26.8 26.8 0 0 0 4 33.2ZM33.2 60L60 60A26.8 26.8 0 0 0 33.2 33.2Z"/><path transform="translate(76 47) scale(0.62)" d="M23.82 0Q15.86 0 12.11 -3.68Q8.36 -7.36 8.36 -15.28V-65.92H21.16V-16.52Q21.16 -12.76 22.78 -11.34Q24.4 -9.92 27.74 -9.92H35.26V0ZM0 -43.48V-53.4H35.26V-43.48ZM64.72 1.2Q56.74 1.2 50.87 -2.24Q45 -5.68 41.79 -11.97Q38.58 -18.26 38.58 -26.7Q38.58 -35.14 41.79 -41.38Q45 -47.62 50.81 -51.11Q56.62 -54.6 64.48 -54.6Q72.1 -54.6 77.82 -51.19Q83.54 -47.78 86.67 -41.38Q89.8 -34.98 89.8 -26V-23.14H51.86Q52.24 -16.08 55.69 -12.56Q59.14 -9.04 64.88 -9.04Q69.16 -9.04 71.99 -10.95Q74.82 -12.86 75.96 -16.38L89.04 -15.56Q86.9 -7.82 80.43 -3.31Q73.96 1.2 64.72 1.2ZM51.86 -31.74H76.52Q76.12 -38.24 72.85 -41.38Q69.58 -44.52 64.48 -44.52Q59.34 -44.52 55.99 -41.23Q52.64 -37.94 51.86 -31.74ZM97.3 0V-53.4H108.88L109.3 -40.32L108.02 -40.88Q109 -45.2 111.25 -48.25Q113.5 -51.3 116.74 -52.95Q119.98 -54.6 123.86 -54.6Q130.64 -54.6 134.85 -50.74Q139.06 -46.88 140.2 -40.2L138.44 -40.18Q139.32 -44.86 141.53 -48.05Q143.74 -51.24 147.08 -52.92Q150.42 -54.6 154.62 -54.6Q160.2 -54.6 164.18 -52.27Q168.16 -49.94 170.3 -45.42Q172.44 -40.9 172.44 -34.34V0H159.64V-30.98Q159.64 -37.58 157.42 -40.89Q155.2 -44.2 150.54 -44.2Q147.48 -44.2 145.29 -42.6Q143.1 -41 141.92 -37.97Q140.74 -34.94 140.74 -30.62V0H128.9V-30.62Q128.9 -37.16 126.88 -40.68Q124.86 -44.2 119.96 -44.2Q116.9 -44.2 114.71 -42.6Q112.52 -41 111.31 -37.94Q110.1 -34.88 110.1 -30.62V0ZM183 15V-53.4H195.24L195.52 -42.04L194.28 -42.6Q196.28 -48.46 200.83 -51.53Q205.38 -54.6 211.44 -54.6Q219.06 -54.6 224.09 -50.82Q229.12 -47.04 231.63 -40.72Q234.14 -34.4 234.14 -26.7Q234.14 -19.04 231.61 -12.7Q229.08 -6.36 224.03 -2.58Q218.98 1.2 211.36 1.2Q207.38 1.2 203.93 -0.22Q200.48 -1.64 198.03 -4.22Q195.58 -6.8 194.56 -10.32L195.8 -11.32V15ZM208.36 -9.16Q214.18 -9.16 217.54 -13.82Q220.9 -18.48 220.9 -26.7Q220.9 -34.92 217.54 -39.58Q214.18 -44.24 208.36 -44.24Q204.48 -44.24 201.67 -42.28Q198.86 -40.32 197.33 -36.4Q195.8 -32.48 195.8 -26.7Q195.8 -20.92 197.3 -17Q198.8 -13.08 201.64 -11.12Q204.48 -9.16 208.36 -9.16ZM254.4 0Q248.52 0 245.06 -3Q241.6 -6 241.6 -12.64V-71H254.4V-13.94Q254.4 -11.86 255.43 -10.89Q256.46 -9.92 258.38 -9.92H262.3V0ZM290.82 1.2Q282.84 1.2 276.97 -2.24Q271.1 -5.68 267.89 -11.97Q264.68 -18.26 264.68 -26.7Q264.68 -35.14 267.89 -41.38Q271.1 -47.62 276.91 -51.11Q282.72 -54.6 290.58 -54.6Q298.2 -54.6 303.92 -51.19Q309.64 -47.78 312.77 -41.38Q315.9 -34.98 315.9 -26V-23.14H277.96Q278.34 -16.08 281.79 -12.56Q285.24 -9.04 290.98 -9.04Q295.26 -9.04 298.09 -10.95Q300.92 -12.86 302.06 -16.38L315.14 -15.56Q313 -7.82 306.53 -3.31Q300.06 1.2 290.82 1.2ZM277.96 -31.74H302.62Q302.22 -38.24 298.95 -41.38Q295.68 -44.52 290.58 -44.52Q285.44 -44.52 282.09 -41.23Q278.74 -37.94 277.96 -31.74ZM344.72 0Q336.76 0 333.01 -3.68Q329.26 -7.36 329.26 -15.28V-65.92H342.06V-16.52Q342.06 -12.76 343.68 -11.34Q345.3 -9.92 348.64 -9.92H356.16V0ZM320.9 -43.48V-53.4H356.16V-43.48Z"/></g>
+</defs></svg>
+
+<header id="bar">
+ <a class="logo" href="#story" aria-label="Templet"><svg viewBox="4 0 292.82 64" aria-hidden="true"><use href="#logo"/></svg></a>
+ <a class="opt" href="#stand">What we stand for</a>
+ <a class="opt" href="#solar">Templet Solar</a>
+ <a class="opt" href="#tour">Tour</a>
+ <a class="opt" href="#ask">Questions</a>
+ <a class="in" href="https://solar.templet.in">Sign in</a>
+ <a class="btn" href="#talk">Talk to us</a>
+</header>
+
 <main>
-  <p class="mark">Templet</p>
-  <h1>Your agent, working across the design software you already use.</h1>
-  <p>Templet links Revit, Rhino, Grasshopper, SketchUp and more through one hub your own AI agent can reach. Set up a recipe once to move work from one app to another, then run it again whenever the design changes.</p>
-  <p class="soon">Coming soon, starting with a small pilot of architecture firms. <a href="mailto:hello@templet.in">hello@templet.in</a></p>
+<section id="story" aria-label="Templet">
+ <div id="stage">
+  <div id="flood"></div>
+  <svg id="mark" viewBox="0 0 56 56" width="560" height="560" aria-hidden="true"></svg>
+  <svg id="roof" aria-hidden="true"></svg>
+  <div class="say first"><h1>We build products that make enterprises work better.</h1><p>Templet takes one industry at a time, learns how its work really gets done, and builds the software to run it well.</p><div class="btns"><a class="btn dark" href="#solar">See our first product</a><a class="btn line" href="#stand">What we stand for</a></div></div>
+  <div class="say"><h2>We start with solar.</h2><p>India added 11.2 GW of rooftop solar in the first nine months of 2026, more than double the same months a year earlier. The companies doing that work need better tools.</p><small>Source: <a href="https://mercomindia.com/indias-rooftop-solar-capacity-rises-127-reaches-11-2-gw-in-9m-2026">Mercom India</a></small></div>
+  <div class="say"><h2>It begins on one roof.</h2><p>Templet Solar gives an installer one place to win the job, design it, put it up and close it.</p></div>
+  <div class="say"><h2>And it grows as you do.</h2><p>Homes and buildings today. Factory roofs and solar parks are where we are taking it next.</p></div>
+  <p id="time"><b></b>Real shadows for 21 June, 11° north</p>
+ </div>
+</section>
+
+<section id="stand"><div class="band"><div class="wrap top"><h2>Good companies should not be held back by their tools.</h2><p>Most industries still run on spreadsheets, phone calls and memory. We build digital products that take that weight off, so a company can do more work, with fewer mistakes, and grow.</p></div></div>
+ <ul class="tiles">
+  <li class="t-blue"><svg viewBox="0 0 56 56" aria-hidden="true"><use href="#q" transform="translate(0 0) rotate(0 13.4 13.4)"/><use href="#q" transform="translate(29.2 0) rotate(0 13.4 13.4)"/><use href="#q" transform="translate(0 29.2) rotate(0 13.4 13.4)"/><use href="#q" transform="translate(29.2 29.2) rotate(0 13.4 13.4)"/></svg><h3>One industry at a time</h3><p>We learn how the work is really done before we build. The product then speaks the language of the people using it.</p></li>
+  <li class="t-sun"><svg viewBox="0 0 56 56" aria-hidden="true"><use href="#q" transform="translate(0 0) rotate(-90 13.4 13.4)"/><use href="#q" transform="translate(29.2 0) rotate(0 13.4 13.4)"/><use href="#q" transform="translate(0 29.2) rotate(180 13.4 13.4)"/><use href="#q" transform="translate(29.2 29.2) rotate(90 13.4 13.4)"/></svg><h3>The whole job</h3><p>From the first call to the last paper in one place. Each step starts from what the step before it already knows.</p></li>
+  <li class="t-coral"><svg viewBox="0 0 56 56" aria-hidden="true"><use href="#q" transform="translate(0 0) rotate(0 13.4 13.4)"/><use href="#q" transform="translate(29.2 0) rotate(90 13.4 13.4)"/><use href="#q" transform="translate(0 29.2) rotate(270 13.4 13.4)"/><use href="#q" transform="translate(29.2 29.2) rotate(180 13.4 13.4)"/></svg><h3>Efficiency you can see</h3><p>What is late, who has it and what comes next, on one screen. A company can only fix what it can see.</p></li>
+  <li class="t-sky"><svg viewBox="0 0 56 56" aria-hidden="true"><use href="#q" transform="translate(0 0) rotate(-90 13.4 13.4)"/><use href="#q" transform="translate(29.2 0) rotate(0 13.4 13.4)"/><use href="#q" transform="translate(0 29.2) rotate(-90 13.4 13.4)"/><use href="#q" transform="translate(29.2 29.2) rotate(0 13.4 13.4)"/></svg><h3>Easy on day one</h3><p>Plain words, on the phone already in your hand. Good software should not need a training week.</p></li>
+ </ul>
+</section>
+
+<section id="solar" class="band"><div class="wrap">
+ <div class="top"><h2>The whole solar job, in one place.</h2><p>Templet Solar is our first product. The office, the site team and the customer all follow the same job, so nothing is typed twice and nothing gets lost.</p></div>
+ <ol class="steps gap">
+  <li><svg viewBox="0 0 56 56" aria-hidden="true"><use href="#q" transform="translate(0 0) rotate(-90 13.4 13.4)"/><use href="#q" transform="translate(29.2 0) rotate(0 13.4 13.4)"/><use href="#q" transform="translate(29.2 29.2) rotate(90 13.4 13.4)"/><use href="#q" transform="translate(0 29.2) rotate(180 13.4 13.4)"/></svg><h3>Win the job</h3><p>Every lead and follow-up, and a quote the customer opens on their phone.</p></li>
+  <li><svg viewBox="0 0 56 56" aria-hidden="true"><use href="#q" transform="translate(0 0) rotate(-90 13.4 13.4)"/><use href="#q" transform="translate(29.2 0) rotate(0 13.4 13.4)"/><use href="#q" transform="translate(29.2 29.2) rotate(90 13.4 13.4)"/><use href="#q" transform="translate(0 29.2) rotate(180 13.4 13.4)"/></svg><h3>Design it</h3><p>Panels set out on the real roof, with the shade, the yearly units and the parts list.</p></li>
+  <li><svg viewBox="0 0 56 56" aria-hidden="true"><use href="#q" transform="translate(0 0) rotate(-90 13.4 13.4)"/><use href="#q" transform="translate(29.2 0) rotate(0 13.4 13.4)"/><use href="#q" transform="translate(29.2 29.2) rotate(90 13.4 13.4)"/><use href="#q" transform="translate(0 29.2) rotate(180 13.4 13.4)"/></svg><h3>Put it up</h3><p>The site team sees what is next and sends the photos that prove it is done.</p></li>
+  <li><svg viewBox="0 0 56 56" aria-hidden="true"><use href="#q" transform="translate(0 0) rotate(-90 13.4 13.4)"/><use href="#q" transform="translate(29.2 0) rotate(0 13.4 13.4)"/><use href="#q" transform="translate(29.2 29.2) rotate(90 13.4 13.4)"/><use href="#q" transform="translate(0 29.2) rotate(180 13.4 13.4)"/></svg><h3>Close it</h3><p>Approvals, meter, subsidy and papers, followed until the last one is in.</p></li>
+ </ol>
+</div></section>
+
+<section id="tour" class="band"><div class="wrap">
+ <div class="top"><h2>See how it works.</h2><p>Four parts of Templet Solar. In the roof design, drag the time of day and watch the shade move.</p></div>
+ <div class="tabs gap" role="tablist" aria-label="Templet Solar screens" id="tabs"><button role="tab" id="t0" aria-controls="p0" aria-selected="false">Jobs</button><button role="tab" id="t1" aria-controls="p1" aria-selected="true">Roof design</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false">Quote</button><button role="tab" id="t3" aria-controls="p3" aria-selected="false">On site</button></div>
+ <div class="shot">
+  <div class="jobs" id="p0" role="tabpanel" aria-labelledby="t0" hidden><ul class="side"><li><svg viewBox="0 0 56 56" aria-hidden="true"><use href="#q" transform="translate(0 0) rotate(-90 13.4 13.4)"/><use href="#q" transform="translate(29.2 0) rotate(0 13.4 13.4)"/><use href="#q" transform="translate(0 29.2) rotate(180 13.4 13.4)"/><use href="#q" transform="translate(29.2 29.2) rotate(90 13.4 13.4)"/></svg>Templet</li><li>Today</li><li class="at">Jobs</li><li>Leads</li><li>Designs</li><li>Quotes</li><li>Catalog</li></ul><div class="pane"><h3>Jobs</h3><dl class="nums"><div><dt>Active jobs</dt><dd>24</dd></div><div><dt>Overdue</dt><dd class="late">1</dd></div><div><dt>Due this week</dt><dd>6</dd></div><div><dt>Waiting on net meter</dt><dd>5</dd></div></dl>
+    <table><thead><tr><th>Customer</th><th class="n y0">Size</th><th class="x">Type</th><th>Stage</th><th>Due</th><th class="n x">Value</th></tr></thead><tbody>
+     <tr><td>Prakash Textiles</td><td class="n y0">98.1 kW</td><td class="x">Industrial</td><td>Design</td><td><span class="tag y">Tomorrow</span></td><td class="n x">₹41,20,000</td></tr>
+     <tr><td>Joseph D.</td><td class="n y0">3.27 kW</td><td class="x">Subsidy, loan</td><td>Documents</td><td><span class="tag r">4 days late</span></td><td class="n x">₹1,96,200</td></tr>
+     <tr><td>Meenakshi R.</td><td class="n y0">5.45 kW</td><td class="x">Subsidy</td><td>Net meter</td><td>24 Dec</td><td class="n x">₹3,05,200</td></tr>
+     <tr><td>Green Acres Flats</td><td class="n y0">21.8 kW</td><td class="x">Common area</td><td>Installation</td><td>29 Dec</td><td class="n x">₹11,99,000</td></tr>
+     <tr><td>Lakshmi N.</td><td class="n y0">4.36 kW</td><td class="x">Subsidy</td><td>Survey</td><td><span class="tag y">Today</span></td><td class="n x">₹2,61,600</td></tr>
+     <tr><td>Rahman and Sons</td><td class="n y0">10.9 kW</td><td class="x">No subsidy</td><td>Handover</td><td><span class="tag g">Done</span></td><td class="n x">₹6,10,400</td></tr>
+     <tr><td>Anitha V.</td><td class="n y0">5.45 kW</td><td class="x">Subsidy</td><td>Subsidy claim</td><td>30 Dec</td><td class="n x">₹3,05,200</td></tr>
+    </tbody></table></div></div>
+  <div class="design" id="p1" role="tabpanel" aria-labelledby="t1"><svg class="rf" id="r1" role="img" aria-label="A roof with ten panels and their shade"></svg><div class="pop price"><span>Price after subsidy</span><b>₹2,27,200</b><dl><div><dt>System</dt><dd>5.45 kW</dd></div><div><dt>First year</dt><dd>8,350 units</dd></div><div><dt>Panels</dt><dd>10</dd></div><div><dt>Tilt</dt><dd>11°</dd></div></dl></div><div class="pop clock"><b id="hr"></b><input id="hour" type="range" min="7" max="17" step="0.25" value="16.5" aria-label="Time of day"><output id="shade" for="hour"></output></div></div>
+  <div class="quote" id="p2" role="tabpanel" aria-labelledby="t2" hidden><svg class="rf" id="r2" role="img" aria-label="The customer's roof with panels" preserveAspectRatio="xMidYMid slice"></svg><div class="pane"><span>5.45 kW for your roof</span><p class="cost">₹2,27,200</p><span>after ₹78,000 subsidy</span><dl><div><dt>Price before subsidy</dt><dd>₹3,05,200</dd></div><div><dt>Panels</dt><dd>10, on a raised structure</dd></div><div><dt>First year</dt><dd>8,350 units</dd></div><div><dt>Saved each year</dt><dd>₹54,300</dd></div><div><dt>Pays for itself in</dt><dd>4.2 years</dd></div></dl><div class="two2"><span class="btn dark">See the full quote</span><span class="btn">Ask on WhatsApp</span></div></div></div>
+  <div class="phones" id="p3" role="tabpanel" aria-labelledby="t3" hidden><div class="phone"><small>Site team</small><h3>Lakshmi N., site survey</h3><ul><li><i class="ok"></i><span>Roof measured</span></li><li><i class="ok"></i><span>Meter board photo</span></li><li><i></i><span>Roof corner photos</span><small>1 of 4</small></li></ul><span class="btn dark">Take next photo</span><p class="off">No network. 3 photos saved on this phone.</p><ul class="then"><li><span></span><span><b>Next, 14:00</b><br>Green Acres Flats, installation</span></li></ul></div><div class="phone"><small>Customer</small><h3>Panels are up. The meter is next.</h3><ul><li><i class="ok"></i><span>Approvals</span><small>Done</small></li><li><i class="ok"></i><span>Installation</span><small>Finished 18 Dec</small></li><li><i class="go"></i><span>Net meter</span><small>Due 24 Dec</small></li><li><i></i><span>Subsidy claim</span><small>₹78,000</small></li></ul><p class="off">Arun K. has your job today.</p><span class="btn dark">Call Arun</span></div></div>
+ </div>
+ <div class="under"><p id="note">Set out panels on the roof, see the shade at any hour, and get the parts list from the design.</p><p>Drawn from the product, with sample names and numbers.</p></div>
+</div></section>
+
+<section id="who" class="band"><div class="wrap">
+ <h2>Everyone sees their part of the job.</h2>
+ <ul class="who gap">
+  <li><h3>Owner</h3><p>Every job, every rupee and every delay, without asking around.</p></li>
+  <li><h3>Sales</h3><p>Who to call today, and a quote ready while the customer is still keen.</p></li>
+  <li><h3>Operations</h3><p>What is blocked, who has it, and which paper is missing.</p></li>
+  <li><h3>Site team</h3><p>Today's visits, directions and the photos to take.</p></li>
+  <li><h3>Customer</h3><p>Where their job is, who has it, and the one thing to send next.</p></li>
+ </ul>
+ <ul class="facts">
+  <li><h3>Nothing closes without proof</h3><p>A stage is done when its photos and papers are in. Only an owner can override that, with a reason.</p></li>
+  <li><h3>Each company kept apart</h3><p>One company can never open another's customers, jobs or prices. The rule sits in the database itself.</p></li>
+  <li><h3>A record of who did what</h3><p>Changes to sales, jobs and the team are logged, so an owner can always look back.</p></li>
+ </ul>
+</div></section>
+
+<section id="word" class="band"><div class="wrap">
+ <h2>A templet is an old building word.</h2>
+ <div class="two gap">
+  <figure><svg id="cut" viewBox="0 0 600 380" role="img" aria-label="One black quarter circle, used as a pattern to cut a row of matching pieces"></svg><figcaption>It is the pattern you cut from, so good work can be repeated. That is what our products do for a company's best way of working.</figcaption></figure>
+  <figure><svg id="beam" viewBox="0 0 600 380" role="img" aria-label="A beam resting on a black block in a brick wall, with its load spreading down through the bricks"></svg><figcaption>It is also the block under a beam that spreads the load. That is our place in a business: under the work, helping carry it.</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="next" class="band"><div class="wrap">
+ <div class="top"><h2>Every product is a part of Templet.</h2><p>Each industry gets a product of its own, built on the same foundation and with the same care. Solar is here. Wind and building work are ideas we are looking at. The rest of the wall is open.</p></div>
+ <div class="play gap"><div id="toy" role="group" aria-label="Four pieces you can turn"></div><svg id="wall" aria-hidden="true"></svg></div>
+ <div class="read"><p id="name" aria-live="polite"></p><div><button class="btn" id="b-t">Templet</button><button class="btn" id="b-s">Solar</button><button class="btn" id="b-w">Wind</button><button class="btn" id="b-b">Build</button><button class="btn" id="b-r">What else?</button></div></div>
+</div></section>
+
+<section id="ask" class="band"><div class="wrap ask"><h2>Questions, answered.</h2><div>
+  <details open><summary>What does Templet do?</summary><p>We build software products for enterprises, one industry at a time. Each product runs the daily work of that industry, so a company spends less time chasing and more time doing.</p></details>
+  <details><summary>Who is Templet Solar for?</summary><p>Companies in India that sell and install rooftop solar, from a small team to one with many crews.</p></details>
+  <details><summary>Can it handle factories and solar parks?</summary><p>You can follow an industrial job from start to handover today. Designing very large sites and solar parks is where we are taking it next.</p></details>
+  <details><summary>Do we need to install anything?</summary><p>No. It opens in the browser on a laptop or a phone. The site team can keep working when the network drops, and photos are sent once it is back.</p></details>
+  <details><summary>How do we start?</summary><p>Write to us. We set up your company, you add your team, and each person sees the part of the work that is theirs.</p></details>
+  <details><summary>Which industry is next?</summary><p>We have not decided. If yours still runs on spreadsheets and phone calls, tell us how it works. That is how our products begin.</p></details>
+ </div></div></section>
+
+<section id="talk" class="band"><div class="wrap top"><h2>Let us make your work run better.</h2><div><p>Tell us what your company does, and what slows it down.</p><a class="btn" href="mailto:hello@templet.in">Talk to us</a><a class="mail" href="mailto:hello@templet.in">hello@templet.in</a></div></div></section>
 </main>
+
+<footer><div class="wrap">
+ <div class="cols"><p>Products that make enterprises work better.</p>
+  <div><h3>Products</h3><ul><li><a href="#solar">Templet Solar</a></li><li><a href="#next">What comes next</a></li></ul></div>
+  <div><h3>Templet Solar</h3><ul><li><a href="#tour">Tour</a></li><li><a href="#who">Who it is for</a></li><li><a href="https://solar.templet.in">Sign in</a></li></ul></div>
+  <div><h3>Company</h3><ul><li><a href="#stand">What we stand for</a></li><li><a href="#ask">Questions</a></li><li><a href="#talk">Contact</a></li></ul></div>
+ </div>
+ <div class="big" aria-hidden="true"><svg viewBox="4 0 292.82 64" aria-hidden="true"><use href="#logo"/></svg></div>
+ <p class="foot">Templet. Made in India.</p>
+</div></footer>
 </body>
 </html>
