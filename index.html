@@ -20,6 +20,7 @@
 <link rel="apple-touch-icon" href="assets/app-icon.png">
 <link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="more.css">
 <script src="site.js" defer></script>
 <noscript><style>#story,#stage{height:auto}#stage{position:static;color:var(--ink);padding:110px var(--gut) 0}#mark,#roof,#flood,#time,#toy,#wall,.read,.tabs,.clock{display:none}.say,.say+.say{position:static;visibility:visible;transform:none;width:auto;margin-bottom:64px}.say small{color:var(--ink2)}header{position:absolute}</style></noscript>
 </head>
@@ -31,10 +32,11 @@
 
 <header id="bar">
  <a class="logo" href="#story" aria-label="Templet"><svg viewBox="4 0 292.82 64" aria-hidden="true"><use href="#logo"/></svg></a>
- <a class="opt" href="#stand">What we stand for</a>
+ <a class="opt" href="#do">What we do</a>
+ <a class="opt" href="#method">How we work</a>
  <a class="opt" href="#solar">Templet Solar</a>
- <a class="opt" href="#tour">Tour</a>
- <a class="opt" href="#ask">Questions</a>
+ <a class="opt" href="#price">Pricing</a>
+ <a class="opt tel" href="tel:+919159990915">+91 91599 90915</a>
  <a class="in" href="https://app.solar.templet.in">Sign in</a>
  <a class="btn" href="#talk">Talk to us</a>
 </header>
@@ -45,15 +47,16 @@
   <div id="flood"></div>
   <svg id="mark" viewBox="0 0 56 56" width="560" height="560" aria-hidden="true"></svg>
   <svg id="roof" aria-hidden="true"></svg>
-  <div class="say first"><h1>We build products that make enterprises work better.</h1><p>Templet takes one industry at a time, learns how its work really gets done, and builds the software to run it well.</p><div class="btns"><a class="btn dark" href="#solar">See our first product</a><a class="btn line" href="#stand">What we stand for</a></div></div>
+  <div class="say first"><h1>Software that knows your trade.</h1><p>Templet builds the system an enterprise runs on. We take one industry at a time, learn it in depth, and fit the software to how your company works.</p><div class="btns"><a class="btn dark" href="#solar">See our first product</a><a class="btn line" href="#method">How we work</a></div></div>
   <div class="say"><h2>We start with solar.</h2><p>India added 11.2 GW of rooftop solar in the first nine months of 2026, more than double the same months a year earlier. The companies doing that work need better tools.</p><small>Source: <a href="https://mercomindia.com/indias-rooftop-solar-capacity-rises-127-reaches-11-2-gw-in-9m-2026">Mercom India</a></small></div>
-  <div class="say"><h2>It begins on one roof.</h2><p>Templet Solar gives an installer one place to win the job, design it, put it up and close it.</p></div>
-  <div class="say"><h2>And it grows as you do.</h2><p>Homes and buildings today. Factory roofs and solar parks are where we are taking it next.</p></div>
-  <p id="time"><b></b>Real shadows for 21 June, 11° north</p>
+  <div class="say"><h2>It begins with a home.</h2><p>Templet Solar helps an installer win the family, put the panels up and stay useful to them for years.</p></div>
+  <div class="say"><h2>Then an office calls.</h2><p>More people to convince, and a bigger roof to get right. The same system makes the case.</p></div>
+  <div class="say"><h2>Then a factory.</h2><p>Sheet roofs, several crews and a finance head with questions. Your software should not be the thing that holds you back.</p></div>
+  <div class="say"><h2>One day, a field.</h2><p>Homes, offices and factories work today. Solar fields are where we are taking it later.</p></div>
  </div>
 </section>
 
-<section id="stand"><div class="band"><div class="wrap top"><h2>Good companies should not be held back by their tools.</h2><p>Most industries still run on spreadsheets, phone calls and memory. We build digital products that take that weight off, so a company can do more work, with fewer mistakes, and grow.</p></div></div>
+<section id="stand"><div class="band"><div class="wrap top"><h2>Growth should not mean more chasing.</h2><p>Most companies add people to keep up with their own paperwork. We build software that carries that weight, so the next hundred jobs run as well as the first ten.</p></div></div>
  <ul class="tiles">
   <li class="t-blue"><svg viewBox="0 0 56 56" aria-hidden="true"><use href="#q" transform="translate(0 0) rotate(0 13.4 13.4)"/><use href="#q" transform="translate(29.2 0) rotate(0 13.4 13.4)"/><use href="#q" transform="translate(0 29.2) rotate(0 13.4 13.4)"/><use href="#q" transform="translate(29.2 29.2) rotate(0 13.4 13.4)"/></svg><h3>One industry at a time</h3><p>We learn how the work is really done before we build. The product then speaks the language of the people using it.</p></li>
   <li class="t-sun"><svg viewBox="0 0 56 56" aria-hidden="true"><use href="#q" transform="translate(0 0) rotate(-90 13.4 13.4)"/><use href="#q" transform="translate(29.2 0) rotate(0 13.4 13.4)"/><use href="#q" transform="translate(0 29.2) rotate(180 13.4 13.4)"/><use href="#q" transform="translate(29.2 29.2) rotate(90 13.4 13.4)"/></svg><h3>The whole job</h3><p>From the first call to the last paper in one place. Each step starts from what the step before it already knows.</p></li>
@@ -62,13 +65,33 @@
  </ul>
 </section>
 
+<section id="do" class="band"><div class="wrap">
+ <div class="top"><h2>A product for your industry, fitted to your company.</h2><p>Ready software makes you work its way. Custom software starts from nothing. We do the part in between.</p></div>
+ <ol class="three gap">
+  <li><h3>A strong base</h3><p>One product for each industry, with its steps, sums, rules and papers already inside. You start with a working system.</p></li>
+  <li><h3>Your way of working</h3><p>Your team and their roles, your price list, your terms and your brand. We set these up with you before the first job.</p></li>
+  <li><h3>Kept right</h3><p>Rates, rules and portals change. We change the software, and every company on it has the new version the same day.</p></li>
+ </ol>
+</div></section>
+
+<section id="method" class="band"><div class="wrap">
+ <div class="top"><h2>How we learn a trade.</h2><p>The same five steps for every industry. Here is how each one went in solar.</p></div>
+ <ol class="method gap">
+  <li><h3>Sit with the work</h3><p>We start with a company that does it every day, and its real papers.</p><small>In solar: a working installer in Tamil Nadu</small></li>
+  <li><h3>Map every step</h3><p>Who waits on whom, what proves a step is done, and where money gets stuck.</p><small>In solar: 26 steps for one home subsidy job</small></li>
+  <li><h3>Solve the hard part first</h3><p>The sums and rules that are easy to get wrong come before the screens.</p><small>In solar: shade on every panel, through a whole year</small></li>
+  <li><h3>Build for each person</h3><p>The owner, the office, the field and the customer each get their own view.</p><small>In solar: five views of the same job</small></li>
+  <li><h3>Correct it in use</h3><p>People try it, tell us what is wrong, and we fix it while it is fresh.</p><small>In solar: this is where we are now</small></li>
+ </ol>
+</div></section>
+
 <section id="solar" class="band"><div class="wrap">
- <div class="top"><h2>The whole solar job, in one place.</h2><p>Templet Solar is our first product. The office, the site team and the customer all follow the same job, so nothing is typed twice and nothing gets lost.</p></div>
+ <div class="top"><h2>Our proof is solar.</h2><div><p>Templet Solar helps an installer win the customer, deliver the job and keep that customer for years. It starts with homes, and grows with them to shops and factories.</p><p class="go"><a href="https://solar.templet.in">See the Templet Solar website</a></p></div></div>
  <ol class="steps gap">
-  <li><svg viewBox="0 0 56 56" aria-hidden="true"><use href="#q" transform="translate(0 0) rotate(-90 13.4 13.4)"/><use href="#q" transform="translate(29.2 0) rotate(0 13.4 13.4)"/><use href="#q" transform="translate(29.2 29.2) rotate(90 13.4 13.4)"/><use href="#q" transform="translate(0 29.2) rotate(180 13.4 13.4)"/></svg><h3>Win the job</h3><p>Every lead and follow-up, and a quote the customer opens on their phone.</p></li>
+  <li><svg viewBox="0 0 56 56" aria-hidden="true"><use href="#q" transform="translate(0 0) rotate(-90 13.4 13.4)"/><use href="#q" transform="translate(29.2 0) rotate(0 13.4 13.4)"/><use href="#q" transform="translate(29.2 29.2) rotate(90 13.4 13.4)"/><use href="#q" transform="translate(0 29.2) rotate(180 13.4 13.4)"/></svg><h3>Win the customer</h3><p>A quote that opens on their phone, with the installer’s name on it and their own roof in 3D.</p></li>
   <li><svg viewBox="0 0 56 56" aria-hidden="true"><use href="#q" transform="translate(0 0) rotate(-90 13.4 13.4)"/><use href="#q" transform="translate(29.2 0) rotate(0 13.4 13.4)"/><use href="#q" transform="translate(29.2 29.2) rotate(90 13.4 13.4)"/><use href="#q" transform="translate(0 29.2) rotate(180 13.4 13.4)"/></svg><h3>Design it</h3><p>Panels set out on the real roof, with the shade, the yearly units and the parts list.</p></li>
-  <li><svg viewBox="0 0 56 56" aria-hidden="true"><use href="#q" transform="translate(0 0) rotate(-90 13.4 13.4)"/><use href="#q" transform="translate(29.2 0) rotate(0 13.4 13.4)"/><use href="#q" transform="translate(29.2 29.2) rotate(90 13.4 13.4)"/><use href="#q" transform="translate(0 29.2) rotate(180 13.4 13.4)"/></svg><h3>Put it up</h3><p>The site team sees what is next and sends the photos that prove it is done.</p></li>
-  <li><svg viewBox="0 0 56 56" aria-hidden="true"><use href="#q" transform="translate(0 0) rotate(-90 13.4 13.4)"/><use href="#q" transform="translate(29.2 0) rotate(0 13.4 13.4)"/><use href="#q" transform="translate(29.2 29.2) rotate(90 13.4 13.4)"/><use href="#q" transform="translate(0 29.2) rotate(180 13.4 13.4)"/></svg><h3>Close it</h3><p>Approvals, meter, subsidy and papers, followed until the last one is in.</p></li>
+  <li><svg viewBox="0 0 56 56" aria-hidden="true"><use href="#q" transform="translate(0 0) rotate(-90 13.4 13.4)"/><use href="#q" transform="translate(29.2 0) rotate(0 13.4 13.4)"/><use href="#q" transform="translate(29.2 29.2) rotate(90 13.4 13.4)"/><use href="#q" transform="translate(0 29.2) rotate(180 13.4 13.4)"/></svg><h3>Put it up</h3><p>The site team sees what is next. The customer sees how far it is.</p></li>
+  <li><svg viewBox="0 0 56 56" aria-hidden="true"><use href="#q" transform="translate(0 0) rotate(-90 13.4 13.4)"/><use href="#q" transform="translate(29.2 0) rotate(0 13.4 13.4)"/><use href="#q" transform="translate(29.2 29.2) rotate(90 13.4 13.4)"/><use href="#q" transform="translate(0 29.2) rotate(180 13.4 13.4)"/></svg><h3>Keep them</h3><p>Every paper in one file at handover. Next, a daily app that shows what their roof made. <i class="soonc">Coming soon</i></p></li>
  </ol>
 </div></section>
 
@@ -103,10 +126,26 @@
   <li><h3>Customer</h3><p>Where their job is, who has it, and the one thing to send next.</p></li>
  </ul>
  <ul class="facts">
-  <li><h3>Nothing closes without proof</h3><p>A stage is done when its photos and papers are in. Only an owner can override that, with a reason.</p></li>
+  <li><h3>Your name in front</h3><p>Your customers see your company, your logo and your colour. We stay in the background.</p></li>
   <li><h3>Each company kept apart</h3><p>One company can never open another's customers, jobs or prices. The rule sits in the database itself.</p></li>
   <li><h3>A record of who did what</h3><p>Changes to sales, jobs and the team are logged, so an owner can always look back.</p></li>
+  <li><h3>Your data in India</h3><p>The database is in Mumbai and backed up every day. We have practised bringing it back.</p></li>
+  <li><h3>We ask before we look</h3><p>Our team enters a company’s account only with a reason, for two hours, and the visit shows in its log.</p></li>
+  <li><h3>Checked on every change</h3><p>Automatic tests try the sums and the access rules each time we change the software.</p></li>
  </ul>
+</div></section>
+
+<section id="with" class="band"><div class="wrap two">
+ <div><h2>We start with a few companies.</h2><p class="lead">We are taking on our first ones now. We set each one up ourselves, and know it by name.</p></div>
+ <ol class="begin"><li><h3>We set up your company</h3><p>Your price list, your terms, your logo and your colour.</p></li><li><h3>You add your team</h3><p>Each person gets the view that fits their work.</p></li><li><h3>We run the first job with you</h3><p>You tell us what is wrong, and we fix it while it is fresh.</p></li></ol>
+</div></section>
+
+<section id="price" class="band"><div class="wrap">
+ <div class="top"><h2>You pay as your work grows.</h2><p>No charge for each person you add, so the whole company can use it.</p></div>
+ <div class="deal gap">
+  <div><h3>Templet Solar</h3><b>You pay by the job</b><p>Buy one job, ten, or the whole year. We are setting the prices with our first companies now.</p><a href="https://solar.templet.in/#price">How solar pricing works</a></div>
+  <div><h3>Fitted to a larger company</h3><b>One price, agreed first</b><p>Tell us what is different about how you work. We write down what we will do and what it costs before we start.</p><a href="#talk">Talk to us</a></div>
+ </div>
 </div></section>
 
 <section id="word" class="band"><div class="wrap">
@@ -125,21 +164,22 @@
 
 <section id="ask" class="band"><div class="wrap ask"><h2>Questions, answered.</h2><div>
   <details open><summary>What does Templet do?</summary><p>We build software products for enterprises, one industry at a time. Each product runs the daily work of that industry, so a company spends less time chasing and more time doing.</p></details>
+  <details><summary>Do you build custom software?</summary><p>Not from nothing. We start from a product we already run for your industry and fit it to your company. If we do not know your industry yet, we begin by learning it with you.</p></details>
   <details><summary>Who is Templet Solar for?</summary><p>Companies in India that sell and install rooftop solar, from a small team to one with many crews.</p></details>
   <details><summary>Can it handle factories and solar parks?</summary><p>You can follow an industrial job from start to handover today. Designing very large sites and solar parks is where we are taking it next.</p></details>
   <details><summary>Do we need to install anything?</summary><p>No. It opens in the browser on a laptop or a phone. The site team can keep working when the network drops, and photos are sent once it is back.</p></details>
-  <details><summary>How do we start?</summary><p>Write to us. We set up your company, you add your team, and each person sees the part of the work that is theirs.</p></details>
+  <details><summary>How do we start?</summary><p>Call or write. We set up your company, you add your team, and each person sees the part of the work that is theirs.</p></details>
   <details><summary>Which industry is next?</summary><p>We have not decided. If yours still runs on spreadsheets and phone calls, tell us how it works. That is how our products begin.</p></details>
  </div></div></section>
 
-<section id="talk" class="band"><div class="wrap top"><h2>Let us make your work run better.</h2><div><p>Tell us what your company does, and what slows it down.</p><a class="btn" href="mailto:hello@templet.in">Talk to us</a><a class="mail" href="mailto:hello@templet.in">hello@templet.in</a></div></div></section>
+<section id="talk" class="band"><div class="wrap top"><h2>Let us make your work run better.</h2><div><p>Tell us what your company does, and what slows it down.</p><a class="btn" href="tel:+919159990915">Call +91 91599 90915</a><a class="mail" href="mailto:hello@templet.in">hello@templet.in</a></div></div></section>
 </main>
 
 <footer><div class="wrap">
- <div class="cols"><p>Products that make enterprises work better.</p>
+ <div class="cols"><p>Software that knows your trade.</p>
   <div><h3>Products</h3><ul><li><a href="#solar">Templet Solar</a></li><li><a href="#next">What comes next</a></li></ul></div>
   <div><h3>Templet Solar</h3><ul><li><a href="#tour">Tour</a></li><li><a href="#who">Who it is for</a></li><li><a href="https://solar.templet.in">Product website</a></li><li><a href="https://app.solar.templet.in">Sign in</a></li></ul></div>
-  <div><h3>Company</h3><ul><li><a href="#stand">What we stand for</a></li><li><a href="#ask">Questions</a></li><li><a href="#talk">Contact</a></li></ul></div>
+  <div><h3>Company</h3><ul><li><a href="#do">What we do</a></li><li><a href="#method">How we work</a></li><li><a href="#ask">Questions</a></li><li><a href="tel:+919159990915">+91 91599 90915</a></li><li><a href="mailto:hello@templet.in">hello@templet.in</a></li></ul></div>
  </div>
  <div class="big" aria-hidden="true"><svg viewBox="4 0 292.82 64" aria-hidden="true"><use href="#logo"/></svg></div>
  <p class="foot">Templet. Made in India.</p>
