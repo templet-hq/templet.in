@@ -10,7 +10,7 @@ const blend=(a,b,t)=>{a=rgb(a);b=rgb(b);return hex(a.map((v,i)=>mix(v,b[i],t)))}
 const Q='M0 26.8L26.8 26.8A26.8 26.8 0 0 0 0 0Z',AT=[[0,0],[29.2,0],[0,29.2],[29.2,29.2]],SUN=[-90,0,180,90];
 
 /* ---------- The story ---------- */
-const story=$('#story'),stage=$('#stage'),mark=$('#mark'),roof=$('#roof'),says=[...document.querySelectorAll('.say')],time=$('#time'),flood=$('#flood'),bar=$('#bar'),heads=[...bar.children];
+const story=$('#story'),stage=$('#stage'),mark=$('#mark'),roof=$('#roof'),says=[...document.querySelectorAll('.say')],flood=$('#flood'),bar=$('#bar'),heads=[...bar.children];
 /* each piece in the opening is two colours, one quarter inside another */
 const TWO=[['#1d4fd7','#b4c8ff'],['#ffc13d','#ff7352'],['#ff7352','#ffc13d'],['#152450','#1d4fd7']];
 mark.innerHTML=AT.map(()=>`<g><path d="${Q}"/><path d="${Q}" transform="translate(0 12.06) scale(.55)"/><path d="${Q}" fill="#ffc13d"/></g>`).join('');
@@ -29,87 +29,93 @@ const hull=p=>{p=p.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const half=q=>{cons
 /* Sun direction at 11 degrees north on 21 June: all day it stays in the northern sky, which is the sky you see here. */
 const sunAt=h=>{const t=(h-12)*15*R,a=11*R,d=23.4*R;return[-Math.cos(d)*Math.sin(t),Math.sin(d)*Math.cos(a)-Math.cos(d)*Math.cos(t)*Math.sin(a),Math.sin(d)*Math.sin(a)+Math.cos(d)*Math.cos(t)*Math.cos(a)]};
 const shade=(v,z,s)=>path(hull(v.map(q=>{const k=(q[2]-z)/s[2];return[q[0]-s[0]*k,q[1]-s[1]*k,z]})));
-const homes=[[22,-2,52,20,0,8]];
-/* A solar park laid out as four quarters of one circle: rows of panels, each cut to the curve. */
-const park=[];
-{const cx=66,cy=68,far=47,gap=3.4;[[-1,1],[1,1],[1,-1],[-1,-1]].forEach(([ex,ey],k)=>{
- for(let i=0;i<9;i++){const a=gap+i*4.85,b=a+3.7,x=v=>Math.sqrt(far*far-v*v);if(b>far-2)break;
-  const lo=ey>0?a:-b,hi=ey>0?b:-a,at=(u,y,z)=>[cx+ex*u,cy+y,z],xl=x(Math.abs(lo)),xh=x(Math.abs(hi)),z=.7,Z=1.5;
-  let l='';for(let u=gap+3;u<Math.max(xl,xh)-1;u+=3){if(u<Math.min(xl,xh))l+=line(at(u,lo,z),at(u,hi,Z))}
-  if(xl>gap+2&&xh>gap+2)park.push({k,n:k*9+i,y:cy+lo,q:[at(gap,lo,z),at(xl,lo,z),at(xh,hi,Z),at(gap,hi,Z)],l})}});
- park.sort((a,b)=>b.y-a.y)}
-
 const stair=[.5,6.6,3.7,9.6,H,H+2.5],tank=[2.1,8.1,.85,H+2.75,H+4.15];
-const panels=[];
-for(let r=1;r>=0;r--)for(let c=0;c<6;c++){const x=4.35+c*1.36,y=1.4+r*3.6,z=H+1.5,a=11*R,q=[[x,y,z],[x+1.3,y,z],[x+1.3,y+2.6*Math.cos(a),z+2.6*Math.sin(a)],[x,y+2.6*Math.cos(a),z+2.6*Math.sin(a)]];panels.push({r,c,q})}
-const panel=p=>{const q=p.q,at=(u,v)=>[0,1,2].map(k=>q[0][k]+(q[1][k]-q[0][k])*u+(q[3][k]-q[0][k])*v);let g='',l='';
- for(let i=1;i<6;i++)g+=line(at(i/6,0),at(i/6,1));for(let i=1;i<10;i++)g+=line(at(0,i/10),at(1,i/10));
- for(const u of[.1,.9]){const b=at(u,.92),f=at(u,.08);l+=line([b[0],b[1],H],b)+line([f[0],f[1],H],f)}
- return `<g class="pn"><path class="lg" d="${l}"/>${poly(q,'cf')}<path class="cg" d="${g}"/><path class="ce" d="${path(q)}"/></g>`};
-{
- const wins=[1.4,5.4,9.6].flatMap(x=>[1,4.1].map(z=>poly([[x,0,z],[x+1.9,0,z],[x+1.9,0,z+1.35],[x,0,z+1.35]],'wn'))).join('')+[2,6].flatMap(y=>[1,4.1].map(z=>poly([[W,y,z],[W,y+1.8,z],[W,y+1.8,z+1.35],[W,y,z+1.35]],'wn'))).join('');
- const a=P([tank[0],tank[1],tank[3]]),b=P([tank[0],tank[1],tank[4]]),r=tank[2]*S,k=r*se,floor=path([[pw,pw,H],[W-pw,pw,H],[W-pw,D-pw,H],[pw,D-pw,H]]);
- roof.innerHTML=`${poly([[-300,-9.5,0],[400,-9.5,0],[400,-4.6,0],[-300,-4.6,0]],'rd')}<path id="gs" class="gs"/>${park.map(b=>`<g class="pk k${b.k}"><path class="pf" d="${path(b.q)}"/><path class="pl" d="${b.l}${path(b.q)}"/></g>`).join('')}
- ${box(0,0,W,D,0,H,'h')}${wins}
- <path class="fl" d="${floor}"/><clipPath id="fc"><path d="${floor}"/></clipPath><g clip-path="url(#fc)"><path id="rs" class="sh"/></g>
- ${box(0,D-pw,W,D,H,H+PH,'h')}${box(0,0,pw,D,H,H+PH,'h')}${box(...stair,'h')}${poly([[1.5,6.6,H],[2.5,6.6,H],[2.5,6.6,H+2],[1.5,6.6,H+2]],'wn')}
- <path class="he" d="M${a[0]-r} ${a[1]}A${r} ${k} 0 0 0 ${a[0]+r} ${a[1]}L${b[0]+r} ${b[1]}A${r} ${k} 0 0 0 ${b[0]-r} ${b[1]}Z"/><ellipse class="ht" cx="${b[0]}" cy="${b[1]}" rx="${r}" ry="${k}"/>
- ${panels.map(panel).join('')}${box(W-pw,0,W,D,H,H+PH,'h')}${box(0,0,W,pw,H,H+PH,'h')}${box(...homes[0],'h')}${Array.from({length:4},(_,i)=>{const y=14.6-i*5,z=8.3;let l='';for(let x=27;x<50;x+=3)l+=line([x,y,z],[x,y+3.6,z+.7]);const q=path([[24,y,z],[50,y,z],[50,y+3.6,z+.7],[24,y+3.6,z+.7]]);return `<path class="ff" d="${q}"/><path class="fg" d="${l}${q}"/>`}).join('')}`;
-}
-const pk=[...roof.querySelectorAll('.pk')],pn=[...roof.querySelectorAll('.pn')],gs=$('#gs'),rs=$('#rs');
 
-let vw=0,vh=0,tall=false,big=0,hx=0,hy=0,m0={},A={},B={};
+/* Four places, cut from the logo's quarter circle: a home, an office, a factory and a solar field.
+   Ground is y = 0 and up is negative. Every quarter turns into place the way the logo's pieces do. */
+const INK='#152450',SKY='#b4c8ff',BLUE='#1d4fd7',SUNNY='#ffc13d',CORAL='#ff7352',PALE='#dfe7fd';
+const bits=[[],[],[],[]];let at=0;
+const GRID=[1,2,3].map(i=>{const a=i*6.7,b=Math.sqrt(26.8*26.8-a*a);return `M${a} 26.8V${(26.8-b).toFixed(2)}M0 ${26.8-a}H${b.toFixed(2)}`}).join('');
+/* turn: 0 has its square corner at the bottom left, 90 top left, 180 top right, -90 bottom right */
+const quarter=(x,y,s,turn,fill,o={})=>bits[at].push({x,y,s,turn,o:o.at??0,v:`<path d="${Q}" fill="${fill}"/>${o.in?`<path d="${Q}" fill="${o.in}" transform="translate(0 12.06) scale(.55)"/>`:''}${o.pv?`<path class="pv" d="${GRID}"/>`:''}`,c:o.c});
+const slab=(x,y,w,h,fill,r=0,o={})=>{const [a,b]=Array.isArray(r)?r:[r,r];bits[at].push({rise:1,o:o.at??0,v:`<path fill="${fill}" d="M${x} ${y+h}V${y+a}a${a} ${a} 0 0 1 ${a} ${-a}H${x+w-b}a${b} ${b} 0 0 1 ${b} ${b}V${y+h}Z"/>`})};
+const arch=(x,w,h,fill,o)=>{const r=w/2;slab(x,-h,w,h,fill,r,o)};
+const tree=(x,s,c,o)=>{slab(x+s-4,-s*1.1,8,s*1.1,'#8fa6e8',0,o);quarter(x,-s*2.5,s,-90,c,o);quarter(x+s+3,-s*2.5,s,0,c,o);quarter(x+s+3,-s*1.5+3,s,90,c,o);quarter(x,-s*1.5+3,s,180,c,o)};
+
+at=0; /* a home */
+slab(20,-170,300,170,'#fff',0);slab(328,-112,150,112,PALE,0,{at:.1});
+quarter(0,-338,164,-90,CORAL,{at:.3});quarter(172,-338,164,0,BLUE,{pv:1,at:.4});
+quarter(344,-256,138,0,BLUE,{pv:1,at:.5});
+arch(132,64,112,INK,{at:.3});slab(180,-54,8,8,SUNNY,4,{at:.6});
+for(const [i,x] of[[0,46],[1,226]]){const s=29;[[0,0,-90],[s+4,0,0],[0,s+4,180],[s+4,s+4,90]].forEach(([a,b,t],k)=>quarter(x+a,-124+b,s,t,SUNNY,{at:.45+i*.1+k*.03}))}
+slab(366,-78,74,46,BLUE,[23,23],{at:.5});
+tree(-118,44,SKY,{at:.2});quarter(496,-44,44,-90,SKY,{at:.5});quarter(543,-44,44,0,SKY,{at:.55});
+
+at=1; /* an office */
+slab(0,-330,206,330,SKY,[70,0]);slab(214,-620,390,620,'#fff',[0,190],{at:.05});
+for(let r=0;r<3;r++)for(let c=0;c<2;c++)quarter(24+c*84,-300+r*84+(r||c?0:0),76,[0,90,180,-90][(r+c*2)%4],r===1&&c===0?CORAL:BLUE,{at:.25+(2-r)*.06+c*.02});
+for(let r=0;r<6;r++)for(let c=0;c<4;c++){if(r===0&&c===3)continue;const k=(r*3+c*5)%7;quarter(238+c*88,-590+r*88,80,r===0&&c===2?0:[0,90,180,-90][(r+c)%4],k===2?SUNNY:k===5?CORAL:k%2?BLUE:INK,{at:.2+(5-r)*.06+c*.02,in:k===3?SKY:k===0?BLUE:''})}
+slab(372,-56,74,56,INK,[37,37],{at:.3});
+[226,300,374].forEach((x,i)=>{slab(x+50,-640,6,20,'#8fa6e8',0,{at:.6});quarter(x,-696,58,-90,BLUE,{pv:1,at:.65+i*.06})});
+tree(640,40,SKY,{at:.3});
+
+at=2; /* a factory: its saw-tooth roof is the logo's own piece, five times */
+slab(0,-190,862,190,'#fff');
+for(let i=0;i<5;i++)quarter(i*174,-364,166,-90,BLUE,{pv:1,at:.25+i*.08});
+for(let i=0;i<10;i++)quarter(30+i*81,-164,38,i%2?0:-90,SUNNY,{at:.4+i*.025});
+for(const [i,x] of[[0,60],[1,250],[2,440]])slab(x,-96,140,96,i===1?CORAL:INK,[30,30],{at:.3+i*.06});
+arch(650,70,96,INK,{at:.45});
+slab(884,-330,120,330,SKY,0,{at:.1});quarter(884,-393,58,-90,CORAL,{at:.5});quarter(946,-393,58,0,CORAL,{at:.55});
+slab(1018,-210,92,210,PALE,0,{at:.15});quarter(1018,-257,44,-90,CORAL,{at:.55});quarter(1066,-257,44,0,CORAL,{at:.6});
+
+at=3; /* a solar field, back row first */
+for(const [s,y,x0,n,k] of[[58,-300,-1560,40,0],[92,-178,-1600,27,1],[140,0,-1640,19,2]]){
+ slab(-4000,y-6,9000,y?400:900,['#1b2d63','#182858','#0f1c44'][k],0);
+ for(let i=0;i<n;i++){const x=x0+i*(s+(k===2?16:10));slab(x+s*.55,y-s*.34-6,s*.07,s*.34,'#8fa6e8',0,{at:.1});quarter(x,y-s*1.3-6,s,-90,k===1&&i%9===4||k===2&&i%5===3?SUNNY:BLUE,{pv:1,at:.12+k*.12+Math.abs(x-300)/3400*.4})}}
+
+const SITES=[{x:0,w:720,h:380,cx:236},{x:2600,w:740,h:700,cx:350},{x:5200,w:1120,h:400,cx:555},{x:9200,w:1120,h:560,cx:380}];
+roof.innerHTML=`<path fill="#0f1c44" d="M-6000 0H16000V3000H-6000Z"/>`+bits.map((b,i)=>`<g class="site" transform="translate(${SITES[i].x} 0)">${b.map(p=>`<g>${p.v}</g>`).join('')}</g>`).join('');
+const sites=[...roof.querySelectorAll('.site')];bits.forEach((b,i)=>b.forEach((p,k)=>p.el=sites[i].children[k]));
+/* when each place builds itself, and when the view moves on to it */
+const BUILD=[.46,.77,1.03,1.29],MOVE=[0,.74,1,1.26];
+let vw=0,vh=0,tall=false,big=0,hx=0,hy=0,m0={},cams=[];
 function size(){
  vw=stage.clientWidth||1;vh=stage.clientHeight||1;tall=vw<=820;
- let h,w,ax,ay;
- if(tall){w=560;h=w*vh/vw;if(h<990){h=990;w=h*vw/vh}ax=.5;ay=.685}else{h=740;w=h*vw/vh;ax=.7;ay=.62;if(w<1080){w=1080;h=w*vh/vw}}
- A={x:245-ax*w,y:-110-ay*h,w,h};hx=ax*vw;hy=ay*vh;
- /* the wide view: the house, a factory and a solar park */
- if(tall){w=4650;h=w*vh/vw;ax=.5;ay=.66;B={x:2125-ax*w,y:-300-ay*h,w,h}}else{h=2680;w=h*vw/vh;if(w<4100){w=4100;h=w*vh/vw}B={x:2740-.71*w,y:-330-.615*h,w,h}}
+ /* each place sits to the right of the words, or under them on a phone */
+ cams=SITES.map(s=>{const k=tall?Math.min(vw*.9/s.w,vh*.4/s.h):Math.min(vw*.5/s.w,vh*.64/s.h);return{k,x:s.x+s.cx,y:tall?.9:.87,ax:tall?.5:.715}});
+ hx=(tall?.5:.7)*vw;hy=(tall?.685:.62)*vh;
  const room=vh-says[0].offsetTop-says[0].offsetHeight-46;
  big=tall?Math.min(vw*.86,vh*.5,Math.max(130,room)):Math.min(vw*.43,vh*.74);
  m0=tall?{x:(vw-big)/2,y:vh-big-Math.max(20,vh*.035)}:{x:vw-big-Math.max(vw*.05,20),y:(vh-big)/2+26};
 }
-const FULL=1.5,stops=[0,.34,.92,FULL];
-let last=-1,lit='';
+const FULL=1.5,stops=[0,.34,.7,.97,1.23,FULL];
+let last=-1;const was=[];
 function draw(p){
- const wet=seg(p,.2,.29),fall=ease(seg(p,.375,.5)),day=seg(p,.47,FULL-.04),hour=mix(6.35,16.6,day),s=sunAt(hour),zoom=ease(seg(p,.98,1.24));
+ const wet=seg(p,.2,.29),fall=ease(seg(p,.375,.5)),day=seg(p,.47,FULL);
  /* night spreads out from the middle of the sun */
  const fx=m0.x+big/2,fy=m0.y+big/2,rad=wet*wet*Math.hypot(Math.max(fx,vw-fx),Math.max(fy,vh-fy))*1.02;
  flood.style.clipPath=wet>=1?'none':`circle(${f1(rad)}px at ${f1(fx)}px ${f1(fy)}px)`;
  heads.forEach(e=>{const x=e.offsetLeft+e.offsetWidth/2,y=e.offsetTop+e.offsetHeight/2,w=rad>Math.hypot(x-fx,y-fy);if(e.matches('.btn'))e.classList.toggle('inv',w);else e.style.color=w?'#fff':''});
- /* the sun leaves the page and takes its place in the sky */
- const d=Math.min(vw,vh)*mix(tall?.2:.17,tall?.15:.12,zoom),e=(s[0]*ct-s[1]*st),sx=mix(hx+e*(tall?vw*.36:vw*.27),vw*(tall?.3:.48),zoom)-d/2,top=tall?vh*.36:vh*.1,
-  sy=mix(mix(hy-(tall?vh*.02:vh*.06),top,Math.pow(clamp(s[2]),.8))-(tall?d*.2:0),tall?vh*.4:Math.max(84,vh*.1),zoom),k=mix(big,d,fall)/560;
+ /* the sun leaves the page and crosses the sky, behind the buildings */
+ const d=Math.min(vw,vh)*(tall?.24:.2),arc=Math.sin(Math.PI*mix(.12,.8,day)),sx=vw*(tall?mix(.86,.2,day):mix(.95,.5,day))-d/2,sy=tall?vh*mix(.58,.4,arc):vh*mix(.5,.13,arc),k=mix(big,d,fall)/560;
  mark.style.transform=`translate(${f1(mix(m0.x,sx,fall))}px,${f1(mix(m0.y,sy,fall))}px) scale(${k.toFixed(4)})`;
  mark.style.pointerEvents=p>.08?'none':'auto';
- /* the roof */
+ /* the four places */
  const up=ease(seg(p,.37,.49));roof.style.visibility=up>0?'visible':'hidden';
  if(up>0){
   roof.style.transform=up<1?`translateY(${f1((1-up)*vh*.9)}px)`:'none';
-  /* pulling back keeps one point still, so it reads as a camera and not a slide */
-  const h=A.h*Math.pow(B.h/A.h,zoom),t=(h-A.h)/(B.h-A.h);
-  roof.setAttribute('viewBox',[mix(A.x,B.x,t),mix(A.y,B.y,t),mix(A.w,B.w,t),h].map(f1).join(' '));
-  const l=ease(seg(hour,6.2,8.4)),am=clamp(.5+s[0]*.62);
-  for(const [n,a,b] of[['ht','#5a6ba6','#ffffff'],['fl','#50619c','#f1f3f8'],['hs','#33457f','#a9b4d3'],['he','#46588f',blend('#8f9cc4','#eef1f9',am)],['sh','#3c4d88','#b4bed9']])roof.style.setProperty('--'+n,blend(a,b,l));
-  const on=panels.map((_,i)=>ease(seg(p,.6+i*.018,.65+i*.018)));
-  pn.forEach((g,i)=>{const t=on[i];g.style.visibility=t>0?'visible':'hidden';g.setAttribute('transform',`translate(0 ${f1(-(1-t)*150)})`);g.style.opacity=clamp(t*3)});
-  const q=[s[0],s[1],Math.max(s[2],.07)];
-  /* the park arrives a quarter at a time, and the last quarter catches the sun */
-  const got=park.map(b=>ease(seg(p,1.03+b.n*.0048,1.07+b.n*.0048)));
-  pk.forEach((g,i)=>{const t=got[i];g.style.visibility=t>0?'visible':'hidden';if(t>0){g.setAttribute('transform',`translate(0 ${f1(-(1-t)*420)})`);g.style.opacity=clamp(t*3)}});
-  roof.style.setProperty('--glow',blend('#1d4fd7','#ffc13d',seg(p,1.28,1.34)));
-  gs.setAttribute('d',shade(corners(0,0,W,D,0,H),0,q)+homes.map(b=>shade(corners(...b),0,q)).join('')+park.map((b,i)=>got[i]>.9?shade(b.q,0,q):'').join(''));
-  let sh=shade(corners(...stair),H,q)+shade(cyl(...tank),H,q)+[[0,0,W,pw],[W-pw,0,W,D],[0,D-pw,W,D],[0,0,pw,D]].map(b=>shade(corners(...b,H,H+PH),H,q)).join('');
-  panels.forEach((b,i)=>{if(on[i]>.96)sh+=shade(b.q,H,q)});
-  rs.setAttribute('d',sh);
+  let n=0;while(n<3&&p>=MOVE[n+1])n++;
+  const t=n?ease(seg(p,MOVE[n],MOVE[n]+.09)):1,a=cams[Math.max(0,n-1)],b=cams[n],k=a.k*Math.pow(b.k/a.k,t),w=vw/k,h=vh/k;
+  roof.setAttribute('viewBox',[mix(a.x,b.x,t)-b.ax*w,-b.y*h,w,h].map(f1).join(' '));
+  sites.forEach((g,i)=>{const o=i===n?(n?seg(t,.1,.5):1):i===n-1?1-seg(t,.45,.9):0;g.style.opacity=o;g.style.visibility=o>0?'visible':'hidden'});
+  bits.forEach((list,i)=>{const s=seg(p,BUILD[i],BUILD[i]+.13);if(s===was[i])return;was[i]=s;
+   for(const b of list){const e=ease(seg(s,b.o*.75,b.o*.75+.28));
+    if(b.rise)b.el.setAttribute('transform',`scale(1 ${Math.max(.001,i===3?1:e).toFixed(3)})`);
+    else{const z=b.s/26.8*mix(.2,1,e);b.el.style.visibility=e>0?'visible':'hidden';b.el.setAttribute('transform',`translate(${f1(b.x+b.s/2)} ${f1(b.y+b.s/2)}) scale(${z.toFixed(3)}) rotate(${f1(b.turn-180*(1-e))}) translate(-13.4 -13.4)`)}}});
  }
  /* the words */
- const show=[1-seg(p,.1,.145),seg(p,.255,.285)-seg(p,.38,.41),seg(p,.48,.53)-seg(p,.95,.99),seg(p,1.12,1.17)];
+ const show=[1-seg(p,.1,.145),seg(p,.255,.285)-seg(p,.38,.41),seg(p,.48,.53)-seg(p,.71,.74),seg(p,.79,.83)-seg(p,.97,1),seg(p,1.05,1.09)-seg(p,1.23,1.26),seg(p,1.31,1.35)];
  says.forEach((e,i)=>{const o=clamp(show[i]);e.style.opacity=o;e.style.visibility=o>0?'visible':'hidden'});
- const o=seg(p,.49,.54);time.style.opacity=o;time.style.visibility=o>0?'visible':'hidden';
- const mins=Math.round(hour*60/5)*5,label=`${Math.floor(mins/60)}:${String(mins%60).padStart(2,'0')}`;
- if(label!==lit)time.firstChild.textContent=lit=label;
 }
 let queued=false;
 function tick(){
